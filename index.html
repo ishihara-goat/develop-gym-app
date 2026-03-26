@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>筋トレを記録するよ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h2>筋トレを記録するよ💪</h2>
+
+  <section class="block">
+    <h3>セット</h3>
+    <select id="nameSelect" onchange="onSelectChange()"></select>
+    <div id="inlineNewExerciseArea" style="display:none;margin-top:8px">
+      <input id="inlineName" type="text" placeholder="種目名を入力"><br>
+      <select id="inlineCategory">
+        <option value="">-- 部位を選択（任意）--</option>
+      </select><br>
+      <div class="btn-row"><button onclick="addNewExerciseInline()">Add</button></div>
+    </div>
+    <br>
+    <div style="display:flex;gap:8px">
+      <input id="weight" type="number" placeholder="重量" style="flex:1;min-width:0">
+      <select id="unitSelect" onchange="onUnitChange()" style="width:70px;flex:none">
+        <option value="kg">kg</option>
+        <option value="lb">lb</option>
+      </select>
+    </div>
+    <input id="reps" type="number" placeholder="回数" value="10">
+    <div class="btn-row">
+      <label class="checkbox-btn"><input type="checkbox" id="isMax"> max</label>
+      <button onclick="addSet()">+ Set</button>
+      <button id="saveBtn">Save</button>
+    </div>
+    <div id="current"></div>
+  </section>
+
+  <section class="block">
+    <h3>Today</h3>
+    <div id="list"></div>
+  </section>
+
+  <section class="block">
+    <h3>Table</h3>
+    <table id="exerciseTable">
+      <colgroup>
+        <col style="width:40%">
+        <col style="width:20%">
+        <col style="width:20%">
+        <col style="width:20%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>種目</th>
+          <th>Max</th>
+          <th>前回</th>
+          <th>セット数</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h3>過去</h3>
+    <div id="pastList"></div>
+  </section>
+
+  <section class="block">
+    <h3>入出力</h3>
+    <label>Import<br>
+      <textarea id="csvInput" rows="6"
+        placeholder="record_id,date,name,weight,unit,reps,isMax&#10;0,2026-01-01,ベンチプレス,100,kg,10,true"></textarea>
+    </label>
+    <div class="btn-row"><button onclick="importCSV()">Import</button></div>
+
+    <div style="margin-top:12px">
+      <label>Export<br><span class="note">csv 形式で表示します。</span></label>
+      <div class="btn-row">
+        <button onclick="exportCSV()">Export</button>
+      </div>
+      <textarea id="csvOutput" rows="6" style="display:none;margin-top:4px"></textarea>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>初期化</h3>
+    <p style="font-size:13px;color:#888;margin:0 0 8px">データはブラウザ（localStorage）に保存されています。
+      <br>ブラウザのデータを削除すると記録も消えます。
+    </p>
+    <div class="btn-row">
+      <button onclick="clearWorkout()" style="color:#b03030">記録データを削除</button>
+      <button onclick="resetExerciseList()" style="color:#b03030">種目リストをリセット</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>

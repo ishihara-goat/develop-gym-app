@@ -1,0 +1,201 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  padding: 16px;
+  max-width: 480px;
+  min-width: 320px;
+  margin: 0 auto;
+  color: #333;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+input,
+button,
+select {
+  font-size: 16px;
+  padding: 8px;
+  margin: 4px 0;
+}
+
+button,
+.checkbox-btn {
+  min-width: 72px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+}
+
+.checkbox-btn {
+  display: inline-block;
+  font-size: 16px;
+  padding: 8px;
+  margin: 4px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.exercise {
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+.ex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ex-btns {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ex-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.ex-meta {
+  color: gray;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.warn {
+  color: #b03030;
+  font-weight: bold;
+}
+
+#exerciseTable {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 8px;
+  table-layout: fixed;
+  font-size: 13px;
+}
+
+#exerciseTable th,
+#exerciseTable td {
+  border: 1px solid #ccc;
+  padding: 6px 4px;
+  text-align: center;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+
+#exerciseTable td:nth-child(3),
+#exerciseTable td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.block {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.block h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #333;
+}
+
+.past-day {
+  margin-bottom: 12px;
+}
+
+.past-date {
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+.cat-header {
+  background: #f0f0f0;
+  font-weight: bold;
+  font-size: 13px;
+  color: #555;
+  padding: 4px 10px;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.btn-small {
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+#inlineNewExerciseArea {
+  display: none;
+  margin-top: 8px;
+}
+
+.weight-row {
+  display: flex;
+  gap: 8px;
+}
+
+.weight-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+#unitSelect {
+  width: 70px;
+  flex: none;
+}
+
+#exerciseTable col:first-child {
+  width: 40%;
+}
+
+#exerciseTable col:not(:first-child) {
+  width: 20%;
+}
+
+.export-area {
+  margin-top: 12px;
+}
+
+#csvOutput {
+  display: none;
+  margin-top: 4px;
+}
+
+.note {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 8px;
+}
+
+.btn-danger {
+  color: #b03030;
+}
