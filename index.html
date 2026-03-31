@@ -9,11 +9,15 @@
 </head>
 
 <body>
-  <h2>筋トレを記録するよ💪</h2>
+  <div class="app-header">
+    <h2>💪筋トレを記録するよ</h2>
+    <button id="themeToggle" onclick="toggleTheme()">🌙</button>
+  </div>
 
   <section class="block">
     <h3>セット</h3>
     <select id="nameSelect" onchange="onSelectChange()"></select>
+    <div id="exerciseInfo"></div>
     <div id="inlineNewExerciseArea" style="display:none;margin-top:8px">
       <input id="inlineName" type="text" placeholder="種目名を入力"><br>
       <select id="inlineCategory">
@@ -22,16 +26,27 @@
       <div class="btn-row"><button onclick="addNewExerciseInline()">Add</button></div>
     </div>
     <br>
-    <div style="display:flex;gap:8px">
-      <input id="weight" type="number" placeholder="重量" style="flex:1;min-width:0">
-      <select id="unitSelect" onchange="onUnitChange()" style="width:70px;flex:none">
-        <option value="kg">kg</option>
-        <option value="lb">lb</option>
-      </select>
+    <div id="normalInputs">
+      <div style="display:flex;gap:8px">
+        <input id="weight" type="number" placeholder="重量" style="flex:1;min-width:0">
+        <select id="unitSelect" onchange="onUnitChange()" style="width:70px;flex:none">
+          <option value="">-</option>
+          <option value="kg">kg</option>
+          <option value="lb">lb</option>
+        </select>
+      </div>
+      <input id="reps" type="number" placeholder="回数" value="10">
     </div>
-    <input id="reps" type="number" placeholder="回数" value="10">
+    <div id="cardioInputs" style="display:none">
+      <div style="display:flex;gap:8px">
+        <input id="duration" type="number" placeholder="時間(分)" style="flex:1;min-width:0">
+        <input id="distance" type="number" placeholder="距離(km)" style="flex:1;min-width:0">
+        <input id="level" type="number" placeholder="レベル" style="flex:1;min-width:0">
+      </div>
+    </div>
+    <input id="comment" type="text" placeholder="コメント（任意）">
     <div class="btn-row">
-      <label class="checkbox-btn"><input type="checkbox" id="isMax"> max</label>
+      <label class="checkbox-btn" id="limitCheckbox"><input type="checkbox" id="isMax"> limit</label>
       <button onclick="addSet()">+ Set</button>
       <button id="saveBtn">Save</button>
     </div>
@@ -55,9 +70,9 @@
       <thead>
         <tr>
           <th>種目</th>
-          <th>Max</th>
-          <th>前回</th>
           <th>セット数</th>
+          <th>前回</th>
+          <th>Limit</th>
         </tr>
       </thead>
       <tbody></tbody>
@@ -66,22 +81,24 @@
 
   <section class="block">
     <h3>過去</h3>
+    <div id="habitTracker"></div>
+    <div id="timeTracker"></div>
     <div id="pastList"></div>
   </section>
 
   <section class="block">
     <h3>入出力</h3>
-    <label>Import<br>
-      <textarea id="csvInput" rows="6"
-        placeholder="record_id,date,name,weight,unit,reps,isMax&#10;0,2026-01-01,ベンチプレス,100,kg,10,true"></textarea>
-    </label>
+    <textarea id="csvInput" rows="6"
+      placeholder="record_id,date,name,weight,unit,reps,isMax&#10;0,2026-01-01,ベンチプレス,100,kg,10,true"></textarea>
     <div class="btn-row"><button onclick="importCSV()">Import</button></div>
 
     <div style="margin-top:12px">
-      <label>Export<br><span class="note">csv 形式で表示します。</span></label>
+      <span class="note">csv 形式で表示します。</span>
       <div class="btn-row">
-        <button onclick="exportCSV()">Export</button>
+        <button onclick="exportTodayCSV()">Export Today</button>
+        <button onclick="exportCSV()">Export All</button>
       </div>
+      <textarea id="csvTodayOutput" rows="4" style="display:none;margin-top:4px"></textarea>
       <textarea id="csvOutput" rows="6" style="display:none;margin-top:4px"></textarea>
     </div>
   </section>
@@ -92,8 +109,8 @@
       <br>ブラウザのデータを削除すると記録も消えます。
     </p>
     <div class="btn-row">
-      <button onclick="clearWorkout()" style="color:#b03030">記録データを削除</button>
-      <button onclick="resetExerciseList()" style="color:#b03030">種目リストをリセット</button>
+      <button onclick="clearWorkout()" class="btn-danger">記録データを削除</button>
+      <button onclick="resetExerciseList()" class="btn-danger">種目リストをリセット</button>
     </div>
   </section>
 

@@ -1,4 +1,42 @@
-*, *::before, *::after {
+/* ── テーマ変数 ──────────────────────────────── */
+:root {
+  --color-accent: #b03030;
+
+  --bg: #ffffff;
+  --bg-input: #ffffff;
+  --color-text: #333333;
+  --color-text-sub: #555555;
+  --color-text-meta: #888888;
+  --color-text-muted: #aaaaaa;
+  --color-border: #cccccc;
+  --color-border-light: #dddddd;
+  --color-table-header: #f0f0f0;
+  --color-tracker-cell: #e0e0e0;
+  --color-tracker-future: #f5f5f5;
+  --color-btn-bg: #efefef;
+  --color-btn-text: #333333;
+}
+
+[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --bg-input: #2d2d2d;
+  --color-text: #e0e0e0;
+  --color-text-sub: #bbbbbb;
+  --color-text-meta: #999999;
+  --color-text-muted: #666666;
+  --color-border: #484848;
+  --color-border-light: #383838;
+  --color-table-header: #2f2f2f;
+  --color-tracker-cell: #3a3a3a;
+  --color-tracker-future: #222222;
+  --color-btn-bg: #3a3a3a;
+  --color-btn-text: #e0e0e0;
+}
+
+/* ── ベース ──────────────────────────────────── */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -8,12 +46,17 @@ body {
   max-width: 480px;
   min-width: 320px;
   margin: 0 auto;
-  color: #333;
+  color: var(--color-text);
+  background: var(--bg);
 }
 
 textarea {
   width: 100%;
   resize: vertical;
+  background: var(--bg-input);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
 }
 
 input,
@@ -22,6 +65,16 @@ select {
   font-size: 16px;
   padding: 8px;
   margin: 4px 0;
+  background: var(--bg-input);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+button {
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  cursor: pointer;
 }
 
 button,
@@ -35,19 +88,42 @@ select {
   width: 100%;
 }
 
+/* ── アプリヘッダ ─────────────────────────────── */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.app-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+#themeToggle {
+  min-width: unset;
+  padding: 4px 10px;
+  font-size: 18px;
+}
+
+/* ── チェックボックスボタン ──────────────────── */
 .checkbox-btn {
   display: inline-block;
   font-size: 16px;
   padding: 8px;
   margin: 4px 0;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   cursor: pointer;
   user-select: none;
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
 }
 
+/* ── 種目カード ───────────────────────────────── */
 .exercise {
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   padding: 8px 10px;
   margin-top: 8px;
   border-radius: 8px;
@@ -77,16 +153,17 @@ select {
 }
 
 .ex-meta {
-  color: gray;
+  color: var(--color-text-meta);
   font-size: 13px;
   white-space: nowrap;
 }
 
 .warn {
-  color: #b03030;
+  color: var(--color-accent);
   font-weight: bold;
 }
 
+/* ── テーブル ────────────────────────────────── */
 #exerciseTable {
   border-collapse: collapse;
   width: 100%;
@@ -97,21 +174,21 @@ select {
 
 #exerciseTable th,
 #exerciseTable td {
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   padding: 6px 4px;
   text-align: center;
   overflow: hidden;
   word-break: break-all;
 }
 
-
 #exerciseTable td:nth-child(3),
 #exerciseTable td:nth-child(4) {
   white-space: nowrap;
 }
 
+/* ── ブロック ────────────────────────────────── */
 .block {
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-border-light);
   border-radius: 10px;
   padding: 16px;
   margin-bottom: 16px;
@@ -120,27 +197,55 @@ select {
 .block h3 {
   margin: 0 0 12px;
   font-size: 16px;
-  color: #333;
+  color: var(--color-text);
+}
+
+/* ── 過去ブロック ─────────────────────────────── */
+#pastList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 .past-day {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: 0 8px;
+  align-items: baseline;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 10px 12px;
   margin-bottom: 12px;
+  font-size: 13px;
 }
 
 .past-date {
+  grid-column: 1 / -1;
   font-weight: bold;
   margin-bottom: 4px;
-  color: #555;
+  color: var(--color-text-sub);
+}
+
+.past-item-name {
+  white-space: nowrap;
+  font-weight: bold;
+  padding: 2px 0;
+  text-align: right;
+}
+
+.past-item-sets {
+  padding: 2px 0;
 }
 
 .cat-header {
-  background: #f0f0f0;
+  background: var(--color-table-header);
   font-weight: bold;
   font-size: 13px;
-  color: #555;
+  color: var(--color-text-sub);
   padding: 4px 10px;
 }
 
+/* ── ボタン行 ────────────────────────────────── */
 .btn-row {
   display: flex;
   justify-content: flex-end;
@@ -153,6 +258,57 @@ select {
   padding: 4px 8px;
 }
 
+/* ── 種目情報 ────────────────────────────────── */
+#exerciseInfo {
+  min-height: 1.4em;
+  margin: 4px 0 2px;
+}
+
+/* ── ハビットトラッカー ──────────────────────── */
+.habit-tracker {
+  display: grid;
+  gap: 2px;
+  margin: 0 auto 12px;
+  width: fit-content;
+}
+
+.tracker-corner {
+  /* 左上の空きセル */
+}
+
+.tracker-week-label {
+  font-size: 9px;
+  color: var(--color-text-muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tracker-day-label {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-align: right;
+  padding-right: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.tracker-cell {
+  width: 18px;
+  height: 18px;
+  background: var(--color-tracker-cell);
+  border-radius: 2px;
+}
+
+.tracker-active {
+  background: var(--color-accent);
+}
+
+.tracker-future {
+  background: var(--color-tracker-future);
+}
+
+/* ── その他 ──────────────────────────────────── */
 #inlineNewExerciseArea {
   display: none;
   margin-top: 8px;
@@ -181,10 +337,6 @@ select {
   width: 20%;
 }
 
-.export-area {
-  margin-top: 12px;
-}
-
 #csvOutput {
   display: none;
   margin-top: 4px;
@@ -192,10 +344,10 @@ select {
 
 .note {
   font-size: 13px;
-  color: #888;
+  color: var(--color-text-meta);
   margin: 0 0 8px;
 }
 
 .btn-danger {
-  color: #b03030;
+  color: var(--color-accent);
 }
